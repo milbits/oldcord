@@ -2010,13 +2010,20 @@ html.visual-refresh {
 		margin-left: var(--custom-guild-list-width);
 		grid-area: guildsList / guildsList / channelsList / page;
 	}
-	.base_pog62O:has(.notice_Q02kKo, .bd-notice) .trailing_3zSH5d {
+	.bannerRow_2zQQDh,
+	.slot_RIzAT-[data-design-preview="global-banner"] {
+		margin-top: 23px;
+		margin-bottom: -38px;
+		margin-left: var(--custom-guild-list-width);
+		grid-area: guildsList / guildsList / channelsList / page;
+	}
+	.base_pog62O:has(.notice_Q02kKo, .bannerRow_2zQQDh, .slot_RIzAT-[data-design-preview="global-banner"], .bd-notice) .trailing_3zSH5d {
 		top: 89px;
 		.winButtons_3zSH5d {
 			bottom: 73px;
 		}
 	}
-	.base_pog62O:has(.notice_Q02kKo, .bd-notice) :is(.sidebarList_pog62O, .page_pog62O) {
+	.base_pog62O:has(.notice_Q02kKo, .bannerRow_2zQQDh, .slot_RIzAT-[data-design-preview="global-banner"], .bd-notice) :is(.sidebarList_pog62O, .page_pog62O) {
 		margin-top: 37px;
 	}
 	.page_pog62O {
@@ -2026,6 +2033,31 @@ html.visual-refresh {
 	.section_o3hXTo {
 		background: var(--primary-630);
 		border: none;
+	}
+
+	/* banners (modern notices) */
+	.globalBanner_n-yNGx {
+		border: unset;
+		box-shadow: var(--elevation-low);
+		padding-block: unset;
+		padding-top: 2px;
+		min-height: 36px;
+		button.hasText_F7qvhY {
+			background: unset;
+			color: var(--white);
+			padding: unset !important;
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+		button.color-mix_F7qvhY:before {
+			border: unset;
+			background: unset !important;
+		}
+		.dismiss_n-yNGx {
+			inset-block-start: 2px;
+			transform: scale(0.8);
+		}
 	}
 
 	/* Replace animated voice icon svg with static */
