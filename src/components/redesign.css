@@ -2010,7 +2010,7 @@ html.visual-refresh {
 		margin-left: var(--custom-guild-list-width);
 		grid-area: guildsList / guildsList / channelsList / page;
 	}
-	.bannerRow_2zQQDh,
+	.bannerRow_2zQQDh:not(:empty),
 	.slot_RIzAT-[data-design-preview="global-banner"] {
 		margin-top: 23px;
 		margin-bottom: -38px;
@@ -2023,7 +2023,7 @@ html.visual-refresh {
 			bottom: 73px;
 		}
 	}
-	.base_pog62O:has(.notice_Q02kKo, .bannerRow_2zQQDh, .slot_RIzAT-[data-design-preview="global-banner"], .bd-notice) :is(.sidebarList_pog62O, .page_pog62O) {
+	.base_pog62O:has(.notice_Q02kKo, .bannerRow_2zQQDh:not(:empty), .slot_RIzAT-[data-design-preview="global-banner"], .bd-notice) :is(.sidebarList_pog62O, .page_pog62O) {
 		margin-top: 37px;
 	}
 	.page_pog62O {
