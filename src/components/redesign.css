@@ -3328,6 +3328,9 @@ html .bar_3zSH5d {
 		font-weight: 600;
 	}
 	> :not(:first-child) {
+		background-color: var(--background-surface-higher);
+		border-top-left-radius: unset;
+		border-top-right-radius: unset;
 		padding: 10px;
 		button {
 			background: unset !important;
@@ -3338,7 +3341,7 @@ html .bar_3zSH5d {
 		}
 	}
 }
-.popover_81IzEA.experimentContainer_utcclU {
+.popover_81IzEA:has(> .streamPreviewWrapper_1v6-1l) {
 	background-color: var(--background-surface-higher);
 	padding: unset !important;
 	overflow: unset !important;
@@ -3366,6 +3369,9 @@ html .bar_3zSH5d {
 .popover_81IzEA:has(div:not(.bodyUserActivity_1v6-1l, .thin_tqapBM > div:only-child) > div > .flexColumn_-kuxsn) {
 	background-color: var(--background-surface-higher);
 	.thin_tqapBM {
+		background-color: var(--background-surface-higher);
+		border-top-left-radius: unset;
+		border-top-right-radius: unset;
 		padding: var(--space-md) !important;
 	}
 	[data-text-variant="body-xs/medium"] {
