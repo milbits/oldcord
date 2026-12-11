@@ -2315,6 +2315,26 @@ https://github.com/XYZenix/DTM-16
 	background-color: var(--background-mod-normal);
 }
 
+/* native surveys */
+.card_uuZcaR {
+	border-radius: 5px;
+	border: 1px solid var(--background-surface-higher);
+	box-shadow: var(--elevation-stroke), var(--elevation-high);
+	width: 500px;
+	[data-text-variant="heading-md/semibold"], 
+	[data-text-variant="body-xs/normal"] {
+		text-align: center;
+	}
+	.rows_gDsIR4 {
+		flex-direction: row;
+		justify-content: center;
+		button {
+			min-width: 0 !important;
+			width: 2px !important;
+		}
+	}
+}
+
 /* ban modal
 .container_dvN-MP:has(.radioGroup__837b7) {
 	.header_dvN-MP {
