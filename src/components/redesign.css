@@ -1940,20 +1940,29 @@ html.visual-refresh {
 		margin-left: unset;
 	}
 	.container_9U6LUN {
-		gap: 12px;
-		margin: auto var(--space-xs);
+		gap: 16px;
 		padding: var(--space-xs);
-		padding-left: 0;
-		padding-right: 0;
-		.labelWrapper_4LJE6I .body-md\/medium_cf4812 {
+		.labelWrapper_4LJE6I .body-md\/medium_RAOoio {
 			font-size: 14px !important;
 			font-weight: 600;
+		}
+		.clickablePing_4LJE6I {
+			margin-top: 2px;
+		}
+		.inner_9U6LUN {
+			padding-bottom: 10px;
 		}
 		&:has(.voiceTimer) .connection_9U6LUN {
 			padding-bottom: 20px;
 		}
 		&:has(p) {
 			gap: 28px;
+		}
+		.subtext_yc3axZ [data-text-variant="body-xs/medium"] {
+			font-weight: 400;
+		}
+		.voiceButtonsContainer_9U6LUN {
+			padding-top: 0px;
 		}
 	}
 	.container_9U6LUN:has(.largePing_4LJE6I) {
@@ -1968,7 +1977,7 @@ html.visual-refresh {
 		flex: 0 0 auto;
 		height: 18px;
 		margin-left: 0;
-		margin-right: 4px;
+		margin-right: -4px;
 		width: 16px;
 		background: unset !important;
 		box-shadow: unset;
