@@ -2436,20 +2436,6 @@ html.visual-refresh {
 		}
 		.header_dvN-MP .stack_TWWX0S {
 			justify-content: center;
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
 			.heading-lg\/semibold_cf4812 {
 				text-transform: uppercase;
 				font-size: 16px;
@@ -2505,6 +2491,11 @@ html.visual-refresh {
 				width: auto;
 			}
 		}
+	}
+
+	.scroller_dvN-MP  {
+		padding-top: 0;
+		padding-bottom: 0;
 	}
 
 	/* owner crown */
