@@ -183,12 +183,6 @@ html[lang="de"] .addStatusPrompt_rmCN9_ {
 		padding: unset !important;
 		gap: 1px !important;
 	}
-	&.user-profile-popout,
-	.userPopoutOverlayBackground_c69a7b {
-		width: 220px !important;
-		border-radius: 4px;
-		box-shadow: unset !important;
-	}
 	& .cardsList_M2WrKU {
 		display: none;
 	}
@@ -233,7 +227,7 @@ html[lang="de"] .addStatusPrompt_rmCN9_ {
 }
 /** Variables*/
 
-.inner_P1YEjQ:has(.clickableContainer_Bu4Al8) {
+.inner_P1YEjQ:not(:is(.popoutInner_gBge6h)):has(.clickableContainer_Bu4Al8) {
 	--text-muted: rgba(255, 255, 255, 0.6);
 	--text-tertiary: rgba(255, 255, 255, 0.9);
 	--text-secondary: rgba(255, 255, 255, 0.8);
@@ -505,23 +499,453 @@ html.theme-dark .badgeContainer_CTWncy path {
 }
 
 /* since the padding of the profile is gone, add padding to every section*/
-.descriptionClamp_BcddaK,
-.user-profile-popout .root_fccfdf,
 .section_NcvRRg:has(.list_QBk4TQ) {
 	padding-left: 16px;
 	padding-right: 16px;
 }
-.descriptionClamp_BcddaK {
+.user-profile-modal-v2 .descriptionClamp_BcddaK {
 	padding: 16px 16px 0px 16px;
 }
 
-.body_NOlkhE {
+.user-profile-modal-v2 .body_NOlkhE {
 	padding: 0;
 	gap: 0;
 	overflow: unset !important;
 }
-.user-profile-popout .inner_P1YEjQ {
-	gap: 0;
+
+/* profile popout */
+/* user popout */
+.user-profile-popout {
+	--text-default: color-mix(in oklab, var(--primary-230) 100%, var(--custom-theme-text-color, #000) var(--custom-theme-text-color-amount, 0%));
+	box-shadow: 0 2px 10px 0 rgba(0, 0, 0, .2), 0 0 0 1px rgba(32, 34, 37, .6) !important;
+    width: 250px;
+    border-radius: 5px;
+    overflow: hidden;
+    max-height: calc(100vh - 20px);
+	.inner_P1YEjQ {
+		background: unset;
+		background-color: var(--primary-700) !important;
+		border-radius: 5px !important;
+		gap: 0;
+		padding-bottom: unset;
+		.header_NOlkhE {
+			display: contents;
+			min-height: var(--custom-user-profile-banner-height);
+			.banner_vNEdYY {
+				display: none;
+				margin-bottom: -32px;
+				.banner_s9bWOi {
+					mask-image: linear-gradient(to bottom, rgb(255 255 255 / 90%) 0%, rgb(255 255 255 / 35%) 75%, transparent 100%);
+				}
+			}
+			.overlay_WRLIGC::before {
+				position: absolute;
+				z-index: 1;
+			}
+			.clickable_WRLIGC:hover .overlay_WRLIGC::before,
+			.clickable_WRLIGC:focus-within .overlay_WRLIGC::before {
+				content: "VIEW PROFILE";
+				opacity: 1;
+				font-size: 10px;
+				text-align: center;
+				color: white;
+				top: 39px;
+				left: 7px;
+				font-weight: bold;
+			}
+			.avatar_WRLIGC {
+				display: flex;
+				inset-inline-start: 0;
+				position: relative;
+				justify-content: center;
+				top: 16px;
+				left: 34% !important;
+				order: 1;
+				width: 80px;
+			}
+			.referenceContainer_rmCN9_ {
+				display: flex;
+				justify-content: center;
+				visibility: visible;
+				margin: unset;
+				text-align: center;
+				z-index: 99999;
+				order: 3;
+				.outer_rmCN9_ {
+					border: unset;
+					box-shadow: unset;
+					position: relative;
+					min-width: 250px;
+					.inner_rmCN9_ {
+						padding: 16px;
+						.content_rmCN9_ {
+							max-width: unset;
+						}
+						.referenceMeasurement_rmCN9_ {
+							display: none;
+						}
+					}
+					&:before,
+					&:after {
+						all: unset;
+					}
+				}
+			}
+			.container_rmCN9_ {
+				display: none;
+			}
+		}
+		.body_NOlkhE {
+			display: contents;
+			>:has(> .displayNameRow_C2XpHA) {
+				padding: 16px 16px 0px 16px;
+				margin-top: 12px;
+				order: 2;
+				.displayNameRow_C2XpHA {
+					justify-content: center;
+					text-align: center;
+					.displayName_C2XpHA {
+						font-size: 1rem;
+						color: var(--white);
+					}
+					.displayNameTrailing_C2XpHA {
+						align-items: start;
+						display: flex;
+						flex-direction: column;
+						position: absolute;
+						padding: 0px 0px 50px 16px;
+						width: 100%;
+						bottom: 83px;
+						background-color: var(--background-base-low);
+						.button_AMrbh3 {
+							opacity: 1;
+							margin-left: 2px;
+							transition: unset;
+							width: 100%;
+							visibility: hidden;
+							&:before {
+								content: attr(aria-label);
+								font-size: 12px;
+								color: var(--header-secondary);
+								font-weight: 800;
+								font-family: var(--font-display);
+								margin-bottom: 4px;
+								text-transform: uppercase;
+								visibility: visible;
+							}
+						}
+						.hiddenVisually_FX8kaC {
+							clip: unset;
+							clip-path: unset;
+							color: var(--text-default);
+							margin-top: 4px;
+							min-height: 35px;
+							margin-left: 8px;
+							position: relative;
+							padding-right: 16px;
+							height: auto;
+							width: auto;
+							font-size: 14px;
+							text-wrap: wrap;
+							text-align: left;
+							line-height: 1.1;
+							-webkit-line-clamp: 190 !important;
+							max-height: 112px;
+							overflow-x: hidden;
+							overflow-y: auto;
+							white-space: break-spaces;
+							&::-webkit-scrollbar-thumb {
+								background: transparent;
+								border-radius: 99px;
+							}
+							&::-webkit-scrollbar {
+								width: 4px;
+							}
+							&:hover::-webkit-scrollbar-track {
+								background: 0 0;
+								border-radius: 10px;
+							}
+							&:hover::-webkit-scrollbar-thumb {
+								background: var(--background-gradient-highest, var(--primary-700));
+								border-radius: 999px;
+							}
+						}
+					}
+				}
+				.usernameAndPronounsRow_C2XpHA {
+					justify-content: center;
+					flex-direction: column;
+					row-gap: 0;
+					gap: 12px;
+					margin-top: 12px;
+					.userTagClickable_C2XpHA {
+						height: 0px;
+					}
+					.userTagUsername_C2XpHA {
+						color: var(--text-default) !important;
+						&:before {
+					        content: "@";
+					    }
+					}
+					.userTagDiscriminator_C2XpHA {
+						color: var(--text-default);
+					}
+					.dotSpacer_C2XpHA {
+						display: none;
+					}
+					.container_IqWmhA {
+						display: none;
+					}
+					.pronouns_C2XpHA {
+						color: var(--text-default) !important;
+					}
+				}
+			}
+			section,
+			.card_R97S5z,
+			.mutuals_PXYMZ1,
+			.roleListContainer_xL50-d,
+			.footer_NOlkhE {
+				background-color: var(--background-base-low);
+			}
+			section,
+			.card_R97S5z,
+			.roleListContainer_xL50-d {
+				padding: 16px 16px 0px 16px;
+			}
+			.container_M2WrKU:has(> ul > li > article) {
+				background-color: unset;
+				order: 5 !important;
+				padding: 0;
+				.card_Bu4Al8 {
+					--custom-activity-card-padding: 16px;
+					background: unset;
+					border-radius: unset;
+					.headerText_Bu4Al8 {
+						font-weight: 700;
+						text-transform: uppercase;
+					}
+				}
+				.backgroundCardContainer_M2WrKU {
+					display: none;
+				}
+				&:hover {
+					padding-bottom: unset;
+				}
+			}
+			.buttons_0VkShF {
+				padding: 0px 16px 16px 16px;
+				order: 5;
+			}
+			.mutuals_PXYMZ1 {
+				order: 7;
+				justify-content: center;
+				padding-left: 8px;
+				padding-right: 4px; 
+				.avatars_NbMTpy {
+					display: none;
+				}
+			}
+			section:first-of-type {
+				order: 7;
+				.viewFullBio_BcddaK {
+					display: none;
+				}
+				.descriptionClamp_BcddaK {
+					display: block;
+					max-height: 112px;
+					&:before {
+						content: "ABOUT ME";
+						font-size: 12px;
+						color: var(--header-secondary);
+						font-weight: 800;
+						font-family: var(--font-display);
+					}
+					html[lang="de"] &:before {
+						content: "ÜBER MICH";
+					}
+					.bio_qjJ3Wv {
+						max-height: 112px;
+						overflow-x: hidden;
+						overflow-y: auto;
+						&::-webkit-scrollbar-thumb {
+							background: transparent;
+							border-radius: 99px;
+						}
+						&::-webkit-scrollbar {
+							width: 4px;
+						}
+						&:hover::-webkit-scrollbar-track {
+							background: 0 0;
+							border-radius: 10px;
+						}
+						&:hover::-webkit-scrollbar-thumb {
+							background: var(--background-gradient-highest, var(--primary-700));
+							border-radius: 999px;
+						}
+						.bioText_qjJ3Wv {
+							overflow: scroll hidden;
+							&::-webkit-scrollbar {
+								opacity: 0;
+							}
+						}
+					}
+				}
+			}
+			.roleListContainer_xL50-d {
+				margin-block-start: unset;
+				order: 8;
+				.listContentsInteractive_xL50-d:before {
+					content: attr(aria-label);
+					font-size: 12px;
+					color: var(--header-secondary);
+					font-weight: 800;
+					font-family: var(--font-display);
+					margin-right: 69.674161%;
+					margin-bottom: 4px;
+					text-transform: uppercase;
+				}
+			}
+			section:has(> .roleListContainer_xL50-d) {
+				order: 8;
+				padding: 0;
+				.headings_NcvRRg {
+					display: none;
+				}
+			}
+			section:has(> ul > li > .breadcrumb_s6-upr) {
+				order: 9;
+				.breadcrumb_s6-upr {
+					pointer-events: none;
+					&:before {
+						content: attr(aria-label);
+						font-size: 12px;
+						color: var(--header-secondary);
+						font-weight: 800;
+						font-family: var(--font-display);
+						margin-bottom: 4px;
+						text-transform: uppercase;
+					}
+					.innerContainer_s6-upr {
+						background: none;
+					    border: none;
+						padding-left: unset;
+						pointer-events: all;
+						[data-text-variant="body-xs/medium"] {
+							display: none;
+						}
+						.icon_s6-upr:hover {
+							opacity: 0.6;
+							transition: opacity 0.1s ease-in-out;
+						}
+					}
+				}
+			}
+			section:has(> ul > li .card_M2WrKU > .root_CPqUlz) {
+				display: none;
+			}
+			.newContentCard_mgabta {
+				display: none;
+			}
+			.card_R97S5z {
+				order: 10;
+			}
+			section:has(> .list_QBk4TQ) {
+				order: 11;
+				.headings_NcvRRg {
+					font-size: 12px;
+					font-weight: 800;
+					font-family: var(--font-display);
+					text-transform: uppercase !important;
+					.header_NcvRRg {
+						color: var(--header-secondary) !important;
+					}
+				}
+			}
+		}
+		.footer_NOlkhE {
+			background-color: var(--background-base-low);
+			margin-top: 60px;
+			padding-top: 16px;
+			padding-bottom: 16px;
+			order: 15;
+			.scrollableContainer_2x8-Qn {
+				margin-top: -3px;
+			}
+			&:has(> button) {
+				padding-top: 24px;
+			}
+			html:is([lang="en-GB"], [lang="en-us"]) &:after {
+				content: "Right click user for more actions";
+				font-size: 12px;
+				text-align: center;
+				margin-top: 10px;
+				color: var(--interactive-text-default);
+			}
+		}
+		.profileEffects_ZjcCyW {
+			display: none;
+		}
+		.profileFrameContainer_v8co33 {
+			img {
+				display: none;
+			}
+			&:before {
+				display: none;
+			}
+		}
+	}
+}
+.user-profile-popout .inner_P1YEjQ:not(:has(.header_NOlkhE > .referenceContainer_rmCN9_)) .body_NOlkhE {
+	>:first-child {
+		padding-bottom: 24px;
+	}
+}
+.user-profile-popout .inner_P1YEjQ:not(:has(.body_NOlkhE .displayNameTrailing_C2XpHA > .hiddenVisually_FX8kaC)) {
+	.displayNameTrailing_C2XpHA {
+		bottom: 39px;
+		.button_AMrbh3 {
+			&:before {
+				font-weight: 500;
+				text-transform: unset;
+			}
+			&:hover:before {
+				text-decoration: underline;
+			}
+		}
+	}
+	.footer_NOlkhE {
+		margin-top: 16px;
+	}
+}
+.user-profile-popout .inner_P1YEjQ:has(.body_NOlkhE > div > .enterExit_0v8Ae1) {
+	.header_NOlkhE {
+		.avatar_WRLIGC {
+			margin-bottom: 24px;
+		}
+	}
+	.body_NOlkhE {
+		display: contents;
+		>div {
+			display: contents;
+			.displayNameRow_C2XpHA {
+				order: 2;
+			}
+			.usernameAndPronounsRow_C2XpHA {
+				order: 3;
+			}
+			.displayNameTrailing_C2XpHA {
+				display: none;
+			}
+			.enterExit_0v8Ae1 {
+				margin-top: 8px;
+				order: 5;
+			}
+		}
+	}
+	.footer_NOlkhE {
+		display: none;
+	}
 }
 
 /* profile popout skeleton */
@@ -613,17 +1037,9 @@ html.theme-dark .badgeContainer_CTWncy path {
 }
 
 /*! normal profile popout*/
-/*Banners*/
-.mask__68edb {
-	display: none;
-}
-.fill_vNEdYY {
-	mask: unset;
-	display: none;
-}
 /*profile stuff*/
 .user-profile-popout .inner_P1YEjQ,
-.custom-user-profile-theme {
+.custom-user-profile-theme.user-profile-popout {
 	--profile-gradient-primary-color: var(--primary-660);
 	--profile-gradient-secondary-color: var(--primary-660);
 	--profile-gradient-overlay-color: transparent;
@@ -637,6 +1053,10 @@ html.theme-dark .badgeContainer_CTWncy path {
 	--profile-role-pill-border-color: var(--interactive-text-default);
 	--theme-base-color-amount: unset !important;
 	--theme-text-color-amount: unset !important;
+	--custom-user-profile-theme-padding: 0px !important;
+	--custom-theme-text-color-light: unset;
+	--custom-theme-text-color-dark: unset;
+	--custom-theme-text-color: unset;
 }
 .profileEffects_ZjcCyW,
 .avatarDecoration_XpIUHy,
@@ -654,26 +1074,7 @@ html.theme-dark .badgeContainer_CTWncy path {
 .innerCloseButtonPlated_zln_tS:hover {
 	opacity: 0.9 !important;
 }
-.outer_P1YEjQ.user-profile-popout,
-.userPopoutOverlayBackground_c69a7b {
-	margin: 0;
-	width: 250px;
-	border-radius: 0px;
-	overflow: hidden;
-	max-height: calc(100vh - 20px);
-}
-.outer_P1YEjQ.user-profile-popout {
-	box-shadow:
-		0 2px 10px 0 rgba(0, 0, 0, 0.2),
-		0 0 0 1px var(--deprecated-card-bg) !important;
-	border-radius: 5px;
-	padding: 0 !important;
-}
 
-.user-profile-popout .inner_P1YEjQ {
-	background: var(--primary-630) !important;
-	border-radius: unset;
-}
 .header_NOlkhE {
 	background: var(--primary-700);
 	box-shadow: none;
@@ -686,92 +1087,19 @@ html.theme-dark .badgeContainer_CTWncy path {
 	border-radius: 8px !important;
 }
 
-/* i hate this reaction experiment so much */
-.user-profile-popout .activityContainer__84832 {
-	order: -1;
-}
-/*pfp (duh)*/
-.user-profile-popout .inner_P1YEjQ .avatar_WRLIGC {
-	left: 34% !important;
-	top: 14px !important;
-	width: 0;
-
-	&.withReactReply__75742 {
-		top: 7.5px !important;
-	}
-}
-
-/* restores "View Profile" text when hovering over a pfp on profile popouts */
-.header_NOlkhE .overlay_WRLIGC::before {
-	position: absolute;
-	z-index: 1;
-}
-.header_NOlkhE .clickable_WRLIGC:hover .overlay_WRLIGC::before,
-.header_NOlkhE .clickable_WRLIGC:focus-within .overlay_WRLIGC::before {
-	content: "VIEW PROFILE";
-	opacity: 1;
-	font-size: 10px;
-	text-align: center;
-	color: white;
-	top: 39px;
-	left: 7px;
-	font-weight: bold;
-}
-
 /*username*/
 
-.user-profile-popout .container__63ed3 {
-	background: var(--primary-700) !important;
-	order: -1;
-	padding-bottom: 23px;
-	gap: 0 !important;
-}
-
-:is(.user-profile-popout .inner_P1YEjQ, .userPanelOuter_c69a7b) .body_NOlkhE > div:first-child {
-	background: var(--primary-700);
-	display: flex;
-	flex-direction: column;
-	text-align: center;
-	justify-content: center;
-	order: -1;
-}
-
-:is(.user-profile-popout .inner_P1YEjQ, .userPanelOuter_c69a7b) .usernameRow__63ed3 {
-	text-align: center;
-	justify-content: center;
-}
-.displayNameRow_C2XpHA {
-	display: flex;
-	text-align: center;
-	justify-content: center;
-}
-.displayNameRow_C2XpHA .defaultColor_MMUIw6 {
-	font-size: 1rem;
-	line-height: 20px;
-	font-weight: 600;
-	color: var(--interactive-text-active);
-	.theme-light:has(.card_Bu4Al8) & {
-		color: var(--interactive-text-active);
-	}
-}
-.user-profile-popout .usernameAndPronounsRow_C2XpHA {
-	justify-content: center;
-	text-align: center;
-	flex-direction: column;
-	row-gap: 0 !important;
-}
-
-.dotSpacer_C2XpHA {
+.user-profile-modal-v2 .dotSpacer_C2XpHA {
 	display: none;
 }
-.userTagUsername_C2XpHA {
+.user-profile-modal-v2 .userTagUsername_C2XpHA {
 	color: var(--text-secondary);
 	&:before {
 		content: "@";
 	}
 }
 
-.pronouns_C2XpHA {
+.user-profile-modal-v2 .pronouns_C2XpHA {
 	color: var(--text-tertiary) !important;
 	max-width: 255px;
 	white-space: wrap;
@@ -781,62 +1109,14 @@ html.theme-dark .badgeContainer_CTWncy path {
 .botTagRegular_feVUtO svg path {
 	fill: currentColor;
 }
-.outer_P1YEjQ.user-profile-popout:has(.card_Bu4Al8) .botTagRegular_feVUtO {
-	background-color: var(--white-500);
-	color: var(--blurple);
-}
 
 /** Custom status*/
 .statusText_CXmngM {
 	color: var(--header-secondary);
 }
-.user-profile-popout .statusText_rmCN9_ {
-	color: var(--text-tertiary);
-}
-.user-profile-popout .userInfo_jPuNMC .text_CXmngM {
-	color: var(--text-muted);
-}
-.user-profile-popout .outer_rmCN9_ {
-	position: relative;
-	right: 105px;
-	top: 62px;
-	min-width: 250px;
-	box-shadow: none;
-	background: none !important;
-	transition: ease 0.4s background;
-
-	&:hover {
-		background: var(--primary-700) !important;
-		transition: ease height background-color 0.2s;
-	}
-	text-align: center;
-	border: none !important;
-}
-.inner_rmCN9_ {
+.user-profile-modal-v2 .inner_rmCN9_ {
 	padding: 8px 16px;
 	background: unset !important;
-}
-.labelRow_ab8609 {
-	display: none;
-}
-.user-profile-popout .visibleContainer_af9888 {
-	left: -230px;
-}
-.user-profile-popout:has(.pronouns__63ed3) .outer_rmCN9_ {
-	top: 64px;
-}
-.user-profile-popout:has(.visibleContainer_af9888):not(:has(.singleLineAlign_af9888)) .container__63ed3 {
-	padding-bottom: 50px;
-}
-.user-profile-popout:has(.container_rmCN9_) .container__63ed3 {
-	padding-bottom: 45px;
-}
-
-/* stupid buttons */
-.row_e4172d {
-	order: 3;
-	padding: 0 16px;
-	width: unset;
 }
 
 /*! modal profile*/
@@ -1086,15 +1366,6 @@ html.theme-dark .badgeContainer_CTWncy path {
 		margin-left: 0px;
 	}
 }
-.user-profile-modal:has(.container_rmCN9_) .container__63ed3 {
-	padding-bottom: 75px;
-	&:has(.pronouns__63ed3) {
-		padding-bottom: 90px;
-	}
-	&:has(.container_IqWmhA) {
-		padding-bottom: 100px;
-	}
-}
 
 .user-profile-modal-v2 .details_Bu4Al8 [data-text-variant="body-xs/normal"] {
 	font-size: 14px;
@@ -1170,7 +1441,7 @@ html.theme-dark .badgeContainer_CTWncy path {
 
 /*! end of modal*/
 /*note button*/
-.displayNameTrailing_C2XpHA {
+.user-profile-modal-v2 .displayNameTrailing_C2XpHA {
 	top: 100%;
 	position: absolute;
 	padding-top: 15px !important;
@@ -1247,140 +1518,7 @@ html.theme-dark .badgeContainer_CTWncy path {
 	display: none;
 }
 
-/*remove badges*/
-.user-profile-popout .container_IqWmhA {
-	display: none;
-}
-
-/* friend res */
-.user-profile-popout .overlay_P1YEjQ > .container_qqn4GH > .body-sm\/normal_cf4812.defaultColor_MMUIw6 {
-	text-transform: uppercase;
-	font-size: 12px;
-	color: var(--header-secondary);
-	font-weight: 800;
-	font-family: var(--font-display);
-}
-.user-profile-popout .overlay_P1YEjQ {
-	background: none;
-	border: none;
-}
-.user-profile-popout .breadcrumb_s6-upr .overlay_P1YEjQ {
-	flex-direction: column;
-	flex-wrap: unset;
-	align-items: start;
-	padding: 16px 16px 20px 16px;
-	.body-xs\/medium_cf4812 {
-		font-size: 12px;
-		color: var(--header-secondary);
-		font-weight: 800;
-		font-family: var(--font-display);
-		margin-bottom: 4px;
-		text-transform: uppercase;
-	}
-	.icons_s6-upr:hover {
-		background: var(--user-profile-overlay-background);
-		border-radius: var(--radius-sm);
-	}
-	&:hover {
-		background: unset;
-	}
-}
-.theme-dark.custom-user-profile-theme .user-profile-popout .overlay_P1YEjQ {
-	background: none;
-	border: none;
-}
-
-/* mutuals section*/
-.mutuals_PXYMZ1 {
-	background: var(--primary-700);
-	justify-content: center;
-	& .text_PXYMZ1 {
-		color: var(--interactive-text-default) !important;
-	}
-	padding: 0 0 10px 0;
-	order: -1;
-	& .text_PXYMZ1.body-sm\/normal_cf4812 {
-		font-size: 12px !important;
-	}
-	.theme-light & .text_PXYMZ1.body-sm\/normal_cf4812 {
-		color: var(--interactive-text-active) !important;
-	}
-}
-
-/*profile DM box*/
-.footer_NOlkhE:has(.channelTextArea_2x8-Qn) {
-	padding-top: 10px;
-	border-top: 1px solid rgba(32, 34, 37, 0.3);
-	.theme-light & {
-		border-color: rgba(54, 57, 63, 0.1);
-	}
-}
-.footer_NOlkhE .inner_2x8-Qn {
-	margin-top: -3px;
-}
-
-/** Bio*/
-
-.descriptionClamp_BcddaK [data-text-variant="body-sm/normal"] {
-	color: var(--text-default) !important;
-}
-/* add a scrollbar to user bio*/
-.viewFullBio_BcddaK {
-	display: none;
-}
-.descriptionClamp_BcddaK {
-	line-clamp: 190 !important;
-	max-height: 112px;
-	overflow-x: hidden;
-	overflow-y: auto;
-	&::-webkit-scrollbar-thumb {
-		background: transparent;
-		border-radius: 99px;
-	}
-	&::-webkit-scrollbar {
-		width: 4px;
-	}
-	&:hover::-webkit-scrollbar-track {
-		background: 0 0;
-		border-radius: 10px;
-	}
-	&:hover::-webkit-scrollbar-thumb {
-		background: var(--background-gradient-highest, var(--primary-700));
-		border-radius: 999px;
-	}
-	&:before {
-		content: "ABOUT ME";
-		font-size: 12px;
-		color: var(--header-secondary);
-		font-weight: 800;
-		font-family: var(--font-display);
-	}
-	html[lang="de"] &:before {
-		content: "ÜBER MICH";
-	}
-}
-
 /** Roles */
-.user-profile-popout .roleListContainer_xL50-d .listContentsInteractive_xL50-d:before {
-	content: attr(aria-label);
-	font-size: 12px;
-	color: var(--header-secondary);
-	font-weight: 800;
-	font-family: var(--font-display);
-	margin-right: 69.674161%;
-	margin-bottom: 4px;
-	text-transform: uppercase;
-}
-.section_NcvRRg .headings_NcvRRg:has(+.roleListContainer_xL50-d) /*"roles" header on bots*/ {
-	display: none;
-}
-.user-profile-popout .roleListContainer_xL50-d .listContentsInteractive_xL50-d {
-	position: relative;
-	margin-bottom: 22px;
-	margin-top: 12px;
-	padding: 16px 16px 0 16px;
-	max-width: 225px;
-}
 .role_xL50-d {
 	background-color: transparent !important;
 	transform: translate(0);
@@ -1388,7 +1526,8 @@ html.theme-dark .badgeContainer_CTWncy path {
 	border-radius: 4200px;
 	max-width: 225px !important;
 	height: 22px;
-	[data-text-variant="body-xs/normal"] {
+	[
+	data-text-variant="body-xs/normal"] {
 		font-weight: 500;
 	}
 }
@@ -1423,24 +1562,25 @@ html.theme-dark .badgeContainer_CTWncy path {
 	margin: 0;
 }
 /* Add a colored border around the role */
-:is(.roleCircle_7RsUnm,.roleFlowerStar_af3987/*linked roles*/):before {
+:is(.roleCircle_7RsUnm, /*linked roles*/):before {
 	position: absolute;
-	top: 0;
-	left: 0;
-	margin-left: -2px;
-	width: 100%;
-	height: 100%;
-	box-sizing: border-box;
-	background: inherit;
-	border-radius: 50px;
-	border: 0.65px solid transparent;
-	mask:
-		linear-gradient(#000, #000) padding-box,
-		linear-gradient(#000, #000);
-	mask-composite: xor;
-	opacity: 0.6;
-	content: "";
-	z-index: -1;
+    top: 0;
+    left: 0;
+    margin-left: -2px;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    background: inherit;
+    border-radius: 50px;
+    border: 0.65px solid transparent;
+    mask:
+        linear-gradient(#000, #000) padding-box,
+        linear-gradient(#000, #000);
+    mask-composite: xor;
+	-webkit-mask-composite: xor;
+    opacity: 0.6;
+    content: "";
+    z-index: -1;
 }
 
 /* border around addrole button*/
@@ -1511,43 +1651,6 @@ html.theme-dark .badgeContainer_CTWncy path {
 	}
 }
 */
-
-/* Re-add "Right click user for more actions" footnote on popouts */
-html:is([lang="en-GB"], [lang="en-us"]) .footer_NOlkhE::after {
-	content: "Right click user for more actions";
-	font-size: 12px;
-	text-align: center;
-	margin-top: 10px;
-	color: var(--interactive-text-default);
-}
-
-/** bot profile*/
-/*may or may not be inspired by dtm-16 :3*/
-.buttons_0VkShF {
-	order: -1;
-	gap: 0;
-}
-#app-mount .buttons_0VkShF button {
-	background: var(--primary-700);
-	border-radius: 0;
-	border-top: 1px solid rgb(255, 255, 255, 0.15) !important;
-
-	&.primary_F7qvhY {
-		border-left: 1px solid rgb(255, 255, 255, 0.15) !important;
-	}
-	&:hover {
-		background: var(--background-primary) !important;
-	}
-	&:active {
-		background: var(--primary-transparent) !important;
-	}
-	.outer_P1YEjQ:has(.activityContainer__84832) &:hover {
-		background: var(--brand-experiment-460) !important;
-	}
-	.outer_P1YEjQ:has(.activityContainer__84832) &:active {
-		background: var(--brand-experiment-400) !important;
-	}
-}
 
 /*! profile modal ends here */
 
