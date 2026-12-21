@@ -757,7 +757,7 @@ html.theme-dark .badgeContainer_CTWncy path {
 				}
 				.descriptionClamp_BcddaK {
 					display: block;
-					max-height: 112px;
+					max-height: 112px !important;
 					&:before {
 						content: "ABOUT ME";
 						font-size: 12px;
