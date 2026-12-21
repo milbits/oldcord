@@ -233,6 +233,8 @@ html[lang="de"] .addStatusPrompt_rmCN9_ {
 	--text-secondary: rgba(255, 255, 255, 0.8);
 	--interactive-text-default: rgba(255, 255, 255, 0.8);
 	--text-primary: #fff;
+	--text-default: #fff;
+	--text-strong: #fff;
 	--primary-700: var(--brand-experiment);
 	--primary-660: var(--brand-experiment-530);
 
@@ -516,7 +518,6 @@ html.theme-dark .badgeContainer_CTWncy path {
 /* profile popout */
 /* user popout */
 .user-profile-popout {
-	--text-default: color-mix(in oklab, var(--primary-230) 100%, var(--custom-theme-text-color, #000) var(--custom-theme-text-color-amount, 0%));
 	box-shadow: 0 2px 10px 0 rgba(0, 0, 0, .2), 0 0 0 1px rgba(32, 34, 37, .6) !important;
     width: 250px;
     border-radius: 5px;
@@ -732,6 +733,9 @@ html.theme-dark .badgeContainer_CTWncy path {
 				&:hover {
 					padding-bottom: unset;
 				}
+			}
+			.container_M2WrKU:has(> ul > li:empty) {
+				display: none;
 			}
 			.buttons_0VkShF {
 				padding: 0px 16px 16px 16px;
