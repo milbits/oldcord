@@ -3,7 +3,8 @@
 .chipletContainerInline_k8jyN7,
 .chipletContainerInline_k8jyN7,
 .chipletContainerInner_k8jyN7,
-.clanTag_Iy0c7A {
+.clanTag_Iy0c7A,
+.usernameAndPronounsRow_C2XpHA > span:has(> .chipletContainerInline_k8jyN7) {
 	display: unset !important;
 }
 

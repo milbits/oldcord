@@ -942,7 +942,7 @@ html.theme-dark .badgeContainer_CTWncy path {
 				display: none;
 			}
 			.enterExit_0v8Ae1 {
-				margin-top: 8px;
+				margin-top: 24px;
 				order: 5;
 			}
 		}
@@ -1967,7 +1967,8 @@ html.theme-dark .badgeContainer_CTWncy path {
 .chipletContainerInline_k8jyN7,
 .chipletContainerInline_k8jyN7,
 .chipletContainerInner_k8jyN7,
-.clanTag_Iy0c7A {
+.clanTag_Iy0c7A,
+.usernameAndPronounsRow_C2XpHA > span:has(> .chipletContainerInline_k8jyN7) {
 	display: none !important;
 }
 
