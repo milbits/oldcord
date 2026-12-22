@@ -607,7 +607,7 @@ html.theme-dark .badgeContainer_CTWncy path {
 					text-align: center;
 					.displayName_C2XpHA {
 						font-size: 1rem;
-						color: var(--white);
+						color: var(--text-strong);
 					}
 					.displayNameTrailing_C2XpHA {
 						align-items: start;
@@ -1061,6 +1061,7 @@ html.theme-dark .badgeContainer_CTWncy path {
 	--custom-theme-text-color-light: unset;
 	--custom-theme-text-color-dark: unset;
 	--custom-theme-text-color: unset;
+	--custom-theme-text-color-amount: unset !important;
 }
 .profileEffects_ZjcCyW,
 .avatarDecoration_XpIUHy,
