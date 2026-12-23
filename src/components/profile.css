@@ -1218,52 +1218,6 @@ html.theme-dark .badgeContainer_CTWncy path {
 .user-profile-modal-v2 .profileBody_s3DB6Y .markup_ku1OHH {
 	margin-top: 30px;
 }
-/* modal profile v2 (delete everything for profiles v2 styling above this **VERY WIP!!!**)
-.user-profile-modal-v2 {
-	.inner_P1YEjQ {
-		flex-direction: column;
-		padding: unset;
-	}
-	.profile_s3DB6Y {
-		max-width: unset;
-		width: 960px;
-		height: 250px;
-		.profileHeader_s3DB6Y {
-			margin-top: -50px;
-			.referenceContainer_rmCN9_ {
-				margin-inline: unset;
-			}
-		}
-		.profileBody_s3DB6Y {
-			display: grid;
-			grid-template-areas: ". info bio bio bio . . . buttons" "joindate note connections . . . . . .";
-			grid-template-columns: auto;
-	        grid-template-rows: auto;
-			margin-top: -120px;
-			margin-left: 40px;
-			.container__63ed3 {
-				grid-area: info;
-			}
-			.markup_ku1OHH {
-				width: 220px;
-				grid-area: bio;
-			}
-			section:nth-of-type(2) {
-				grid-area: joindate;
-			}
-			section:nth-of-type(3) {
-				grid-area: connections;
-			}
-			section:nth-of-type(4) {
-				grid-area: note;
-			}
-			.profileButtons_s3DB6Y {
-				grid-area: buttons;
-			}
-		}
-	}
-}
-*/
 /*activity*/
 #activity-tab {
 	margin-right: 24px;
