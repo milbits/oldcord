@@ -580,6 +580,7 @@ html.theme-dark .badgeContainer_CTWncy path {
 					.inner_rmCN9_ {
 						padding: 16px;
 						.content_rmCN9_ {
+							-webkit-line-clamp: 190;
 							max-width: unset;
 						}
 						.referenceMeasurement_rmCN9_ {
